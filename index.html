@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>How Ziyad Learns</title>
-<meta name="description" content="Free learning games for Windows and Android. Learn logic gates, truth tables and Karnaugh maps by building real circuits.">
+<meta name="description" content="Free learning games for Windows, Android, iPhone and iPad. Learn logic gates, truth tables and Karnaugh maps by building real circuits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/icon.svg">
 <style>
@@ -49,7 +49,7 @@ a { color: inherit; }
 .next img { width: clamp(110px, 16vw, 180px); flex: none; }
 .next h2, .install h2 { font-size: clamp(27px, 3.2vw, 40px); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
 .install { background: var(--fur); color: #1f0f08; padding: 60px 0 66px; }
-.install .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 60px; margin-top: 22px; }
+.install .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 60px; margin-top: 22px; }
 .install h3 { font-size: 23px; margin-bottom: 10px; }
 .install ol { padding-left: 1.3em; display: grid; gap: 8px; }
 .install .after { margin-top: 14px; }
@@ -94,6 +94,15 @@ footer { padding: 30px 0 44px; color: var(--soft); font-size: 15px; }
           </ol>
         </div>
         <div>
+          <h3>On iPhone and iPad</h3>
+          <ol>
+            <li>Open this page in Safari and tap “Play on iPhone and iPad”.</li>
+            <li>Tap the Share button, then “Add to Home Screen”, then “Add”.</li>
+            <li>Start the game from its new icon. Open it once while you are online: after that, it works offline.</li>
+          </ol>
+          <p class="after">Add the icon before you start playing: games saved in Safari do not move to the Home Screen version. Hold your phone sideways for a bigger view.</p>
+        </div>
+        <div>
           <h3>On Android</h3>
           <ol>
             <li>On your phone or tablet, tap “Download for Android”. You need Android 8 or later. If your browser warns you about the file type, choose to download anyway.</li>
@@ -114,6 +123,7 @@ footer { padding: 30px 0 44px; color: var(--soft); font-size: 15px; }
 {
   const ICONS = {
     windows: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l8-1.2v7.7H3zM12 3.6L21 2.3v9.2h-9zM3 12.5h8v7.7L3 19zM12 12.5h9v9.2l-9-1.3z"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 1.500h10a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2zM7.500 4.500v13.500h9V4.500zM10.500 19.600v1.200h3v-1.200z"/></svg>',
     android: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 17a8 8 0 0 1 3.3-6.5L5.800 7.900l.9-.5 1.500 2.600a8 8 0 0 1 7.600 0l1.500-2.600.9.5-1.500 2.600A8 8 0 0 1 20 17zM8.500 14.600a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>',
   }
   const download = (game, key, name) => {
@@ -127,7 +137,7 @@ footer { padding: 30px 0 44px; color: var(--soft); font-size: 15px; }
       <p class="subject">${g.subject}</p>
       <div class="shots">${g.images.map(([file, alt]) => `<img src="img/${file}" alt="${alt}" width="1280" height="720" loading="lazy">`).join('')}</div>
       <div class="about"><p>${g.text}</p><div><h3>What you will learn</h3><ul>${g.points.map((p) => `<li>${p}</li>`).join('')}</ul></div></div>
-      <div class="downloads">${download(g, 'windows', 'Download for Windows')}${download(g, 'android', 'Download for Android')}</div>
+      <div class="downloads">${download(g, 'windows', 'Download for Windows')}${download(g, 'android', 'Download for Android')}${g.web ? `<a class="button" href="${g.web}">${ICONS.web}<span>Play on iPhone and iPad<small>Opens in Safari</small></span></a>` : ''}</div>
       <p class="note">${g.note}</p>
     </section>`).join('')
 }

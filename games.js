@@ -3,6 +3,7 @@
 // android / windows :
 //   { file: 'nom-du-fichier', size: '110 MB' }   affiche un bouton de téléchargement
 //   null                                         affiche « Coming soon »
+// web     : dossier du site où le jeu se joue directement (iPhone, iPad), ou null
 // tag     : nom de la « Release » GitHub où le fichier est déposé
 // note    : petite ligne sous les boutons de téléchargement
 // images  : fichiers du dossier img ; la première est la plus grande
@@ -20,5 +21,6 @@ const GAMES = [
     tag: 'digital-circuits-1-v1.9.0',
     windows: { file: 'How-Ziyad-Learns-Circuit-numerique-1.exe', size: '111 MB' },
     android: { file: 'How-Ziyad-Learns-Circuit-numerique-1.apk', size: '5 MB' },
+    web: 'play/',
   },
 ]
