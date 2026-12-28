@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>How Ziyad Learns</title>
-<meta name="description" content="Des jeux gratuits pour apprendre en s'amusant, avec Za3tout le chat. À télécharger sur Windows et Android.">
+<meta name="description" content="Free learning games for Windows and Android. Learn logic gates, truth tables and Karnaugh maps by building real circuits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="img/icon.svg">
 <style>
@@ -40,6 +40,8 @@ a { color: inherit; }
 .about ul { list-style: none; display: grid; gap: 10px; }
 .about li { padding-left: 32px; position: relative; }
 .about li::before { content: ''; position: absolute; left: 0; top: .28em; width: 17px; height: 13px; border-radius: 0 10px 10px 0; background: var(--green); }
+.about h3 { font-size: 21px; margin-bottom: 12px; }
+.note { margin-top: 18px; color: var(--soft); max-width: 60ch; }
 .downloads { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 
 /* Suite et installation */
@@ -65,44 +67,44 @@ footer { padding: 30px 0 44px; color: var(--soft); font-size: 15px; }
 <header class="hero">
   <div class="wrap">
     <h1>How Ziyad Learns</h1>
-    <p>Des jeux gratuits pour réviser ses cours sans s’en rendre compte, sous la surveillance de Za3tout, chat et patron.</p>
-    <a class="button" href="#jeux">Voir les jeux</a>
+    <p>Free games that turn a course chapter into real problems to solve, one mission at a time.</p>
+    <a class="button" href="#games">See the games</a>
   </div>
 </header>
 
 <main>
-  <div id="jeux"></div>
+  <div id="games"></div>
 
   <section class="wrap next">
-    <img src="img/cat.svg" alt="Za3tout attend, pattes croisées">
-    <div><h2>La suite arrive</h2><p>D’autres jeux de la série sont en préparation. Za3tout trouve que ça traîne.</p></div>
+    <img src="img/cat.svg" alt="A ginger cat waiting with its paws crossed">
+    <div><h2>More games are coming</h2><p>New games in the series are in the works. They will appear on this page.</p></div>
   </section>
 
   <section class="install">
     <div class="wrap">
-      <h2>Installer un jeu</h2>
+      <h2>How to install a game</h2>
       <div class="cols">
         <div>
-          <h3>Sur Windows</h3>
+          <h3>On Windows</h3>
           <ol>
-            <li>Télécharge le fichier, puis double-clique dessus.</li>
-            <li>Si un écran bleu apparaît, clique sur « Informations complémentaires », puis « Exécuter quand même ». Windows l’affiche parce que le jeu n’est pas signé.</li>
-            <li>Le jeu s’installe et se lance tout seul.</li>
+            <li>Download the file, then double-click it.</li>
+            <li>If a blue screen appears, click “More info”, then “Run anyway”. Windows shows it because the game is not signed.</li>
+            <li>The game installs and starts on its own.</li>
           </ol>
         </div>
         <div>
-          <h3>Sur Android</h3>
+          <h3>On Android</h3>
           <ol>
-            <li>Télécharge le fichier .apk sur ton téléphone ou ta tablette, puis ouvre-le.</li>
-            <li>Android demande l’autorisation d’installer depuis ton navigateur : accepte, puis reviens en arrière.</li>
-            <li>Appuie sur « Installer ».</li>
+            <li>Download the .apk file on your phone or tablet, then open it. You need Android 8 or later.</li>
+            <li>Android asks for permission to install from your browser: allow it, then go back.</li>
+            <li>Tap “Install”.</li>
           </ol>
         </div>
       </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap">Jeux créés par Ziyad. Gratuits, sans publicité et sans compte.</div></footer>
+<footer><div class="wrap">Games made by Ziyad. Free, with no ads and no account.</div></footer>
 
 <script src="games.js"></script>
 <script>
@@ -113,16 +115,17 @@ footer { padding: 30px 0 44px; color: var(--soft); font-size: 15px; }
   }
   const download = (game, key, name) => {
     const d = game[key]
-    if (!d) return `<span class="button soon">${ICONS[key]}<span>${name}<small>Bientôt</small></span></span>`
+    if (!d) return `<span class="button soon">${ICONS[key]}<span>${name}<small>Coming soon</small></span></span>`
     return `<a class="button" href="${GITHUB}/releases/download/${game.tag}/${d.file}">${ICONS[key]}<span>${name}<small>${d.size}</small></span></a>`
   }
-  document.getElementById('jeux').innerHTML = GAMES.map((g) => `
+  document.getElementById('games').innerHTML = GAMES.map((g) => `
     <section class="game wrap" id="${g.tag}">
       <h2>${g.title}</h2>
       <p class="subject">${g.subject}</p>
       <div class="shots">${g.images.map(([file, alt]) => `<img src="img/${file}" alt="${alt}" width="1280" height="720" loading="lazy">`).join('')}</div>
-      <div class="about"><p>${g.text}</p><ul>${g.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>
-      <div class="downloads">${download(g, 'windows', 'Télécharger pour Windows')}${download(g, 'android', 'Télécharger pour Android')}</div>
+      <div class="about"><p>${g.text}</p><div><h3>What you will learn</h3><ul>${g.points.map((p) => `<li>${p}</li>`).join('')}</ul></div></div>
+      <div class="downloads">${download(g, 'windows', 'Download for Windows')}${download(g, 'android', 'Download for Android')}</div>
+      <p class="note">${g.note}</p>
     </section>`).join('')
 }
 </script>
